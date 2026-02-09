@@ -102,34 +102,34 @@ JSON Server enables CORS by default, allowing requests from any origin. This is 
 
 ## 🚢 Deployment to Render
 
-### Option 1: Web Service
+### Option 1: Using render.yaml (Recommended)
+
+The project includes a `render.yaml` file for automatic deployment:
 
 1. Push this repository to GitHub
 2. Create a new Web Service on Render
-3. Configure:
+3. Connect your repository
+4. Render will automatically:
+   - Install dependencies
+   - Generate 1500 user records
+   - Start the server on the assigned port
+
+### Option 2: Manual Configuration
+
+1. Create a new Web Service on Render
+2. Configure:
    - **Build Command**: `npm install && npm run generate`
    - **Start Command**: `npm start`
-   - **Port**: 8000 (auto-detected)
+   - **Environment Variables**: 
+     - `NODE_ENV=production`
+     - `PORT` (auto-assigned by Render)
 
-### Option 2: Using render.yaml
+### Important Notes
 
-Create `render.yaml` in the project root:
-
-```yaml
-services:
-  - type: web
-    name: user-search-api
-    env: node
-    buildCommand: npm install && npm run generate
-    startCommand: npm start
-    envVars:
-      - key: NODE_ENV
-        value: production
-```
-
-### Environment Variables
-
-No environment variables required for basic operation.
+- The server uses `server.js` which wraps JSON Server for better deployment compatibility
+- Data is generated during the build process
+- The server binds to `0.0.0.0` to accept connections from Render's proxy
+- CORS is enabled for all origins
 
 ## 📁 Project Structure
 
