@@ -7,11 +7,14 @@
   "scripts": {
     "generate": "node scripts/generateData.js",
     "start": "node server.js",
-    "dev": "npm run generate && npm start"
+    "dev": "node scripts/generateData.js && node server.js"
   },
   "keywords": ["json-server", "mock-api", "rest-api"],
   "author": "",
   "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "dependencies": {
     "json-server": "^0.17.4"
   }
